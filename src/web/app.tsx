@@ -1,7 +1,24 @@
 import { Excalidraw, exportToBlob, exportToSvg } from "@excalidraw/excalidraw"
 import { useEffect, useRef, useState, type ComponentProps } from "react"
 import { createFrame } from "../deck"
-import type { Deck, DrawFrame, Scene } from "../types"
+import type { Deck, Scene } from "../types"
+
+type ExcalidrawApi = Parameters<NonNullable<ComponentProps<typeof Excalidraw>["excalidrawAPI"]>>[0]
+
+function FrameCanvas(props: {
+  frame: { id: string; scene: Scene }
+  api: { current: ExcalidrawApi | null }
+  onSceneChange: (scene: Scene) => void
+}) {
+  // Excalidraw treats initialData as mount-only. Keep it stable while edits update the parent deck.
+  const [initialScene] = useState(props.frame.scene)
+
+  return <Excalidraw
+    initialData={initialScene as never}
+    excalidrawAPI={(value) => { props.api.current = value }}
+    onChange={(elements, appState, files) => props.onSceneChange({ elements, appState, files } as unknown as Scene)}
+  />
+}
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const endpoint = new URL(url, window.location.href)
@@ -16,7 +33,7 @@ export function App() {
   const [deck, setDeck] = useState<Deck | null>(null)
   const [selected, setSelected] = useState(0)
   const [status, setStatus] = useState("Loading")
-  const api = useRef<Parameters<NonNullable<ComponentProps<typeof Excalidraw>["excalidrawAPI"]>>[0] | null>(null)
+  const api = useRef<ExcalidrawApi | null>(null)
 
   useEffect(() => {
     void request<Deck>("/api/deck").then((value) => {
@@ -105,7 +122,7 @@ export function App() {
           <div className="frame-tools"><button className="button" onClick={duplicate}>Duplicate</button><button className="button" disabled={deck.frames.length === 1} onClick={remove}>Remove</button></div>
         </div>
         <div className="canvas">
-          <Excalidraw key={frame.id} initialData={frame.scene as never} excalidrawAPI={(value) => { api.current = value }} onChange={(elements, appState, files) => update((value) => ({ ...value, frames: value.frames.map((item, index) => index === selected ? { ...item, scene: { elements, appState, files } as unknown as Scene } : item) }))} />
+          <FrameCanvas key={frame.id} frame={frame} api={api} onSceneChange={(scene) => update((value) => ({ ...value, frames: value.frames.map((item, index) => index === selected ? { ...item, scene } : item) }))} />
         </div>
       </section>
     </section>
