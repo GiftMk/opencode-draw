@@ -1,8 +1,7 @@
 /** @jsxImportSource @opentui/solid */
 import type { TuiPlugin, TuiPluginApi, TuiPluginModule } from "@opencode-ai/plugin/tui"
 import { mkdir, readFile, writeFile } from "node:fs/promises"
-import { basename, extname, join, normalize, resolve } from "node:path"
-import { pathToFileURL } from "node:url"
+import { extname, join, normalize, resolve } from "node:path"
 import { createDeck } from "./deck"
 import type { Deck } from "./types"
 
@@ -41,7 +40,7 @@ function openBrowser(url: string) {
   Bun.spawn([command, ...args], { stdout: "ignore", stderr: "ignore" })
 }
 
-async function submit(api: TuiPluginApi, activeSessionID: string, directory: string, deckDir: string, body: SubmitBody) {
+async function submit(api: TuiPluginApi, directory: string, deckDir: string, body: SubmitBody) {
   const exportsDir = join(deckDir, "frames")
   await mkdir(exportsDir, { recursive: true })
   const files = await Promise.all(body.exports.map(async (item) => {
@@ -55,18 +54,12 @@ async function submit(api: TuiPluginApi, activeSessionID: string, directory: str
   const deckPath = join(deckDir, "deck.json")
   await saveDeck(deckPath, body.deck)
   const brief = [
-    "I created a Draw deck for this discussion.",
+    "I created an opendraw deck for this discussion.",
     `Editable deck: ${deckPath.replace(`${directory}/`, "")}`,
     ...files.map((file, index) => `${index + 1}. ${file.title}${file.description ? ` - ${file.description}` : ""}\n   Image: ${file.path.replace(`${directory}/`, "")}`),
   ].join("\n\n")
-  const result = await api.client.session.prompt({
-    sessionID: activeSessionID,
-    parts: [
-      { type: "text", text: brief },
-      ...files.map((file) => ({ type: "file" as const, mime: "image/png", filename: basename(file.path), url: pathToFileURL(file.path).href })),
-    ],
-  })
-  if (result.error) throw new Error("OpenCode could not attach the Draw deck to this session.")
+  const result = await api.client.tui.appendPrompt({ text: brief })
+  if (result.error) throw new Error("OpenCode could not add the opendraw deck to the prompt.")
 }
 
 function startEditor(api: TuiPluginApi, activeSessionID: string) {
@@ -97,8 +90,8 @@ function startEditor(api: TuiPluginApi, activeSessionID: string) {
     if (url.pathname === "/api/submit" && request.method === "POST") {
       const body = await request.json() as SubmitBody
       try {
-        await submit(api, activeSessionID, directory, deckDir, body)
-        api.ui.toast({ variant: "success", title: "Draw submitted", message: `${body.deck.frames.length} frame(s) attached to chat.` })
+        await submit(api, directory, deckDir, body)
+        api.ui.toast({ variant: "success", title: "opendraw drafted", message: `${body.deck.frames.length} frame(s) added to the chat prompt.` })
         setTimeout(() => server.stop(), 1000)
         return Response.json({ ok: true })
       } catch (error) {

@@ -51,9 +51,9 @@ button { cursor: pointer; }
 
 .draw-app { height: 100%; display: grid; grid-template-rows: auto 1fr; background: var(--surface-muted); }
 .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--surface); }
-.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand { display: flex; align-items: baseline; }
 .brand h1 { margin: 0; font-size: 16px; letter-spacing: -0.03em; }
-.brand span, .saved { color: var(--muted); font-family: "iA Writer Mono", monospace; font-size: 12px; }
+.saved { color: var(--muted); font-family: "iA Writer Mono", monospace; font-size: 12px; }
 .actions { display: flex; align-items: center; gap: 10px; }
 .button { border: 1px solid var(--border); color: var(--ink); background: var(--surface); border-radius: 4px; padding: 8px 12px; font-size: 13px; }
 .button:hover { background: var(--surface-raised); }
@@ -61,7 +61,7 @@ button { cursor: pointer; }
 .button.primary:hover { background: var(--primary-strong); }
 .workspace { min-height: 0; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
 .frames { overflow: auto; border-right: 1px solid var(--border); padding: 12px; background: var(--surface); }
-.frames-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 12px; color: var(--muted); font-family: "iA Writer Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.frames-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 12px; color: var(--muted); font-family: "iA Writer Mono", monospace; font-size: 11px; letter-spacing: .04em; }
 .icon-button { border: 0; background: transparent; color: var(--primary); font-size: 20px; line-height: 1; padding: 0 2px; }
 .frame-card { width: 100%; display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 8px; padding: 9px 8px; margin-bottom: 5px; border: 1px solid transparent; border-radius: 4px; color: var(--ink); background: transparent; text-align: left; }
 .frame-card:hover { background: var(--surface-muted); }
@@ -71,7 +71,7 @@ button { cursor: pointer; }
 .editor { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto 1fr; }
 .frame-meta { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(240px, 1.2fr) auto; gap: 14px; align-items: end; padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .field { display: grid; gap: 5px; }
-.field label { color: var(--muted); font: 11px "iA Writer Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.field label { color: var(--muted); font: 11px "iA Writer Mono", monospace; letter-spacing: .04em; }
 .field input, .field textarea { width: 100%; color: var(--ink); border: 0; border-bottom: 1px solid var(--border); outline: none; background: transparent; padding: 4px 0 7px; resize: none; font-size: 14px; }
 .field input:focus, .field textarea:focus { border-color: var(--primary); }
 .frame-tools { display: flex; gap: 8px; padding-bottom: 1px; }

@@ -1,13 +1,13 @@
-# OpenCode Draw
+# opendraw
 
 A Duffle-themed, Excalidraw-powered frame editor for OpenCode.
 
-Use `/draw` from an active OpenCode session. It opens a local browser companion with independent Excalidraw canvases for each frame, then attaches exported PNGs and a structured frame brief to the session on submission.
+Use `/draw` from an active OpenCode session. It opens a local browser companion with independent Excalidraw canvases for each frame, then drafts a structured frame brief into the OpenCode prompt on submission. Review it and press Enter when you are ready for the AI to respond.
 
 ## Install
 
 ```sh
-opencode plugin @giftmk/opencode-draw
+opencode plugin @giftmk/opendraw
 ```
 
 Restart OpenCode after installing so it loads the TUI plugin, then invoke `/draw` inside a chat.

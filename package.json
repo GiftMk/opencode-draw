@@ -1,5 +1,5 @@
 {
-  "name": "@giftmk/opencode-draw",
+  "name": "@giftmk/opendraw",
   "version": "0.1.0",
   "description": "A Duffle-themed Excalidraw frame editor for OpenCode.",
   "type": "module",

@@ -98,14 +98,14 @@ export function App() {
       method: "POST",
       body: JSON.stringify({ deck: latest, exports: exports.map((item) => ({ ...item, png: Array.from(new Uint8Array(item.png)) })) }),
     })
-    setStatus("Submitted to OpenCode")
+    setStatus("Drafted in OpenCode")
   }
 
   if (!deck || !frame) return <main className="empty">{status}</main>
 
   return <main className="draw-app">
     <header className="topbar">
-      <div className="brand"><h1>Draw</h1><span>frame editor</span></div>
+      <div className="brand"><h1>opendraw</h1></div>
       <div className="actions"><span className="saved">{status}</span><button className="button primary" onClick={() => void submit()}>Submit to chat</button></div>
     </header>
     <section className="workspace">
