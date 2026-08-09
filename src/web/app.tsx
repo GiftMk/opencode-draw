@@ -1,11 +1,11 @@
 import { Excalidraw, exportToBlob, exportToSvg } from "@excalidraw/excalidraw"
-import { useEffect, useRef, useState, type ComponentProps } from "react"
+import { memo, useEffect, useRef, useState, type ComponentProps } from "react"
 import { createFrame } from "../deck"
 import type { Deck, Scene } from "../types"
 
 type ExcalidrawApi = Parameters<NonNullable<ComponentProps<typeof Excalidraw>["excalidrawAPI"]>>[0]
 
-function FrameCanvas(props: {
+const FrameCanvas = memo(function FrameCanvas(props: {
   frame: { id: string; scene: Scene }
   api: { current: ExcalidrawApi | null }
   onSceneChange: (scene: Scene) => void
@@ -18,7 +18,7 @@ function FrameCanvas(props: {
     excalidrawAPI={(value) => { props.api.current = value }}
     onChange={(elements, appState, files) => props.onSceneChange({ elements, appState, files } as unknown as Scene)}
   />
-}
+}, (previous, next) => previous.frame.id === next.frame.id)
 
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const endpoint = new URL(url, window.location.href)
