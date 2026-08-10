@@ -1,7 +1,7 @@
 import { Excalidraw, exportToBlob, exportToSvg } from "@excalidraw/excalidraw"
 import { memo, useEffect, useRef, useState, type ComponentProps } from "react"
 import { createFrame } from "../deck"
-import type { Deck, Scene } from "../types"
+import { persistScene, type Deck, type Scene } from "../types"
 
 type ExcalidrawApi = Parameters<NonNullable<ComponentProps<typeof Excalidraw>["excalidrawAPI"]>>[0]
 
@@ -16,7 +16,7 @@ const FrameCanvas = memo(function FrameCanvas(props: {
   return <Excalidraw
     initialData={initialScene as never}
     excalidrawAPI={(value) => { props.api.current = value }}
-    onChange={(elements, appState, files) => props.onSceneChange({ elements, appState, files } as unknown as Scene)}
+    onChange={(elements, appState, files) => props.onSceneChange(persistScene({ elements, appState, files } as unknown as Scene))}
   />
 }, (previous, next) => previous.frame.id === next.frame.id)
 
@@ -84,7 +84,7 @@ export function App() {
     const currentApi = api.current
     let submissionDeck = deck
     if (currentApi && frame) {
-      const scene = { elements: currentApi.getSceneElements(), appState: currentApi.getAppState(), files: currentApi.getFiles() } as unknown as Scene
+      const scene = persistScene({ elements: currentApi.getSceneElements(), appState: currentApi.getAppState(), files: currentApi.getFiles() } as unknown as Scene)
       submissionDeck = { ...deck, updatedAt: new Date().toISOString(), frames: deck.frames.map((item, index) => index === selected ? { ...item, scene } : item) }
       setDeck(submissionDeck)
     }

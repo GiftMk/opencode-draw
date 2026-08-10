@@ -3,7 +3,7 @@ import type { TuiPlugin, TuiPluginApi, TuiPluginModule } from "@opencode-ai/plug
 import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { extname, join, normalize, resolve } from "node:path"
 import { createDeck } from "./deck"
-import type { Deck } from "./types"
+import { normalizeDeck, type Deck } from "./types"
 
 type SubmittedExport = { id: string; png: number[]; svg: string }
 type SubmitBody = { deck: Deck; exports: SubmittedExport[] }
@@ -17,15 +17,16 @@ const contentType = (path: string) => {
 
 async function loadDeck(path: string) {
   try {
-    return JSON.parse(await readFile(path, "utf8")) as Deck
+    return normalizeDeck(JSON.parse(await readFile(path, "utf8")) as Deck)
   } catch {
     return createDeck()
   }
 }
 
 async function saveDeck(path: string, deck: Deck) {
-  await writeFile(path, `${JSON.stringify(deck, null, 2)}\n`)
-  return deck
+  const normalized = normalizeDeck(deck)
+  await writeFile(path, `${JSON.stringify(normalized, null, 2)}\n`)
+  return normalized
 }
 
 function sessionID(api: TuiPluginApi) {
