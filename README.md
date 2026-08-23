@@ -16,9 +16,9 @@ Restart OpenCode, then run `/draw` inside a chat.
 opendraw is a pnpm workspace:
 
 ```
-packages/editor  the TanStack Start app — the actual frame editor
-packages/host    the bridge contract the editor uses to reach back into OpenCode
-packages/plugin  the OpenCode TUI plugin — boots the built editor in-process
+packages/editor  the TanStack Start editor app
+packages/host    the bridge used by the editor to call OpenCode
+packages/plugin  the OpenCode TUI plugin that boots up the editor
 ```
 
 Run `pnpm install`, then `pnpm --filter @giftmk/opendraw-editor dev` to work
