@@ -1,3 +1,7 @@
 node_modules/
 dist/
+.output/
+.tanstack/
+.nitro/
+.opendraw-dev/
 .DS_Store

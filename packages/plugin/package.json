@@ -1,0 +1,31 @@
+{
+	"name": "@giftmk/opendraw",
+	"version": "0.1.0",
+	"description": "A Duffle-themed Excalidraw frame editor for OpenCode.",
+	"type": "module",
+	"exports": {
+		"./tui": "./dist/tui.js"
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"opencode": ">=1.18.10"
+	},
+	"scripts": {
+		"build": "pnpm --filter @giftmk/opendraw-editor build && rm -rf dist/editor && mkdir -p dist/editor && cp -R ../editor/.output/. dist/editor/ && tsup src/tui.ts --format esm --out-dir dist --external @opencode-ai/plugin --external @opencode-ai/plugin/tui",
+		"tsc": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@giftmk/opendraw-host": "workspace:*",
+		"@opencode-ai/plugin": "^1.18.21",
+		"@opentui/core": "^0.4.5",
+		"@opentui/keymap": "^0.4.5",
+		"@opentui/solid": "^0.4.5"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.2",
+		"tsup": "^8.3.5",
+		"typescript": "^5.7.3"
+	}
+}
